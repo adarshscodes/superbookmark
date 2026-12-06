@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SuperBookmarks</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" aria-label="Bookmark folders">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3h9a1.5 1.5 0 0 1 1.5 1.5V21l-6-4.2L7.5 21V4.5A1.5 1.5 0 0 1 9 3z" fill="currentColor" opacity=".35" transform="translate(1.5 0)"/>
+          <path d="M6 3h8a1.5 1.5 0 0 1 1.5 1.5V21L10 17 4.5 21V4.5A1.5 1.5 0 0 1 6 3z" fill="currentColor"/>
+        </svg>
+        <span>SuperBookmarks</span>
+      </div>
+      <nav id="tree" role="tree" aria-label="Folders"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <nav id="crumbs" aria-label="Folder path"></nav>
+        <div class="top-tools">
+          <div id="gPills" class="disc-pills" hidden></div>
+          <button id="btnDiscover" class="iconbtn dbtn" type="button" aria-pressed="false" aria-label="Discover" title="Discover: find bookmarks added recently">D</button>
+          <div class="search">
+            <input id="search" type="search" placeholder="Search bookmarks  ( / )" autocomplete="off" aria-label="Search bookmarks">
+          </div>
+          <button id="btnSettings" class="iconbtn" type="button" aria-label="Manage tags" title="Manage tags"></button>
+        </div>
+      </header>
+      <div id="bar" class="bar"></div>
+      <div id="listwrap" class="listwrap">
+        <div id="list" role="listbox" aria-multiselectable="true" tabindex="0" aria-label="Bookmarks"></div>
+        <div class="selbar-wrap"><div id="selbar" class="selbar" hidden></div></div>
+      </div>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="dupes.js"></script>
+  <script src="sortutil.js"></script>
+  <script src="common.js"></script>
+  <script src="tagmanager.js"></script>
+  <script src="backup.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>
